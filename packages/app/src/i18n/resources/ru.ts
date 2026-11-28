@@ -1358,6 +1358,7 @@ export const ru: TranslationResources = {
       openProjectSettings: "Открыть настройки проекта",
     },
     project: {
+      containsCurrentWorkspace: "{{projectName}}, содержит текущее рабочее пространство",
       actions: {
         menu: "Действия проекта",
         openSettings: "Открыть настройки проекта",

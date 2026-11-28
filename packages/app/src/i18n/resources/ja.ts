@@ -1353,6 +1353,7 @@ export const ja: TranslationResources = {
       openProjectSettings: "プロジェクト設定を開く",
     },
     project: {
+      containsCurrentWorkspace: "{{projectName}}、現在のワークスペースを含む",
       actions: {
         menu: "プロジェクトアクション",
         openSettings: "プロジェクト設定を開く",

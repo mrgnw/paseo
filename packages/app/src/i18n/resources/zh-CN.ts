@@ -1329,6 +1329,7 @@ export const zhCN: TranslationResources = {
       openProjectSettings: "打开 project 设置",
     },
     project: {
+      containsCurrentWorkspace: "{{projectName}}，包含当前工作区",
       actions: {
         menu: "Project 操作",
         openSettings: "打开 project 设置",

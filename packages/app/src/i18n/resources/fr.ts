@@ -1368,6 +1368,7 @@ export const fr: TranslationResources = {
       openProjectSettings: "Ouvrir les paramètres du projet",
     },
     project: {
+      containsCurrentWorkspace: "{{projectName}}, contient l’espace de travail actuel",
       actions: {
         menu: "Actions du projet",
         openSettings: "Ouvrir les paramètres du projet",

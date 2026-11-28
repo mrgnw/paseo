@@ -1345,6 +1345,7 @@ export const ko: TranslationResources = {
       openProjectSettings: "프로젝트 설정 열기",
     },
     project: {
+      containsCurrentWorkspace: "{{projectName}}, 현재 워크스페이스 포함",
       actions: {
         menu: "프로젝트 작업",
         openSettings: "프로젝트 설정 열기",

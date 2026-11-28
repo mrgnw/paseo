@@ -896,6 +896,10 @@ function ProjectHeaderRow({
   removeProjectStatus = "idle",
   dragHandleProps,
 }: ProjectHeaderRowProps) {
+  const { t } = useTranslation();
+  const accessibilityLabel = selected
+    ? t("sidebar.project.containsCurrentWorkspace", { projectName: displayName })
+    : undefined;
   const [isHovered, setIsHovered] = useState(false);
   const [isHighlighted, setIsHighlighted] = useState(false);
   const [contextMenuOpen, setContextMenuOpen] = useState(false);
@@ -1007,6 +1011,7 @@ function ProjectHeaderRow({
       >
         <PressHighlight
           accessibilityRole="button"
+          accessibilityLabel={accessibilityLabel}
           style={projectRowStyle}
           highlightStyle={styles.projectRowPressed}
           onHighlightChange={setIsHighlighted}
@@ -1034,6 +1039,7 @@ function ProjectHeaderRow({
         <ContextMenuTrigger
           enabledOnMobile={false}
           accessibilityRole="button"
+          accessibilityLabel={accessibilityLabel}
           style={projectRowStyle}
           highlightStyle={styles.projectRowPressed}
           onHighlightChange={setIsHighlighted}
@@ -1856,7 +1862,7 @@ function ProjectBlock({
         displayName={displayName}
         iconDataUri={iconDataUri}
         statusBucket={aggregateStatusBucket}
-        selected={false}
+        selected={collapsed && active}
         chevron={rowModel.chevron}
         onPress={handleToggleCollapsed}
         worktreeTarget={
