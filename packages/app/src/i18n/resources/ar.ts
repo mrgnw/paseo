@@ -1338,6 +1338,7 @@ export const ar: TranslationResources = {
       openProjectSettings: "افتح إعدادات المشروع",
     },
     project: {
+      containsCurrentWorkspace: "{{projectName}}، يحتوي على مساحة العمل الحالية",
       actions: {
         menu: "إجراءات المشروع",
         openSettings: "افتح إعدادات المشروع",

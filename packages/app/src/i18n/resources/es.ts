@@ -1375,6 +1375,7 @@ export const es: TranslationResources = {
       openProjectSettings: "Abrir la configuración del proyecto",
     },
     project: {
+      containsCurrentWorkspace: "{{projectName}}, contiene el espacio de trabajo actual",
       actions: {
         menu: "Acciones del proyecto",
         openSettings: "Abrir la configuración del proyecto",

@@ -1349,6 +1349,7 @@ export const en = {
       openProjectSettings: "Open project settings",
     },
     project: {
+      containsCurrentWorkspace: "{{projectName}}, contains the current workspace",
       actions: {
         menu: "Project actions",
         openSettings: "Open project settings",

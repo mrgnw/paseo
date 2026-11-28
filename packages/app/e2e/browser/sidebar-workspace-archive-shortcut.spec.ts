@@ -3,6 +3,7 @@ import { gotoAppShell } from "../support/helpers/app";
 import { seedWorkspace, type SeededWorkspace } from "../support/helpers/seed-client";
 import { selectSidebarStatusGrouping } from "../support/helpers/sidebar";
 import {
+  archiveFromRowButton,
   createGatedTeardown,
   pressArchiveShortcut,
   workspaceRow,
@@ -22,10 +23,19 @@ async function openWorkspace(page: Page, workspaceId: string): Promise<string> {
   return page.url();
 }
 
-async function collapseProjectSection(page: Page, project: SeededWorkspace): Promise<void> {
-  const header = page
+function projectHeader(page: Page, project: SeededWorkspace) {
+  return page
     .locator('[data-testid^="sidebar-project-row-"]')
     .filter({ hasText: project.projectDisplayName });
+}
+
+async function backgroundColor(locator: ReturnType<Page["locator"]>): Promise<string> {
+  await locator.page().mouse.move(1, 1);
+  return locator.evaluate((element) => getComputedStyle(element).backgroundColor);
+}
+
+async function collapseProjectSection(page: Page, project: SeededWorkspace): Promise<void> {
+  const header = projectHeader(page, project);
   await expect(header).toHaveCount(1, { timeout: 30_000 });
 
   await header.click();
@@ -85,6 +95,41 @@ test.describe("Archive workspace shortcut", () => {
       await expectArchived(page, workspace, workspaceUrl);
     } finally {
       await workspace.cleanup();
+    }
+  });
+
+  test("marks the collapsed project that holds the active workspace", async ({ page }) => {
+    const active = await seedWorkspace({ repoPrefix: "archive-shortcut-marked-" });
+    const other = await seedWorkspace({ repoPrefix: "archive-shortcut-unmarked-" });
+
+    try {
+      await gotoAppShell(page);
+      const workspaceUrl = await openWorkspace(page, active.workspaceId);
+      const activeRowColor = await backgroundColor(workspaceRow(page, active.workspaceId));
+      await expect(workspaceRow(page, active.workspaceId)).toHaveAttribute("aria-selected", "true");
+      expect(await backgroundColor(projectHeader(page, active))).not.toBe(activeRowColor);
+
+      await collapseProjectSection(page, active);
+      await collapseProjectSection(page, other);
+
+      expect(await backgroundColor(projectHeader(page, active))).toBe(activeRowColor);
+      expect(await backgroundColor(projectHeader(page, other))).not.toBe(activeRowColor);
+      await expect(projectHeader(page, active)).not.toHaveAttribute("aria-selected", /.*/);
+      await expect(projectHeader(page, active)).toHaveAccessibleName(
+        `${active.projectDisplayName}, contains the current workspace`,
+      );
+      await expect(projectHeader(page, other)).not.toHaveAccessibleName(/current workspace/);
+
+      await projectHeader(page, active).click();
+      await expect(workspaceRow(page, active.workspaceId)).toHaveAttribute("aria-selected", "true");
+      expect(await backgroundColor(projectHeader(page, active))).not.toBe(activeRowColor);
+      await expect(projectHeader(page, active)).not.toHaveAccessibleName(/current workspace/);
+
+      await archiveFromRowButton(page, active.workspaceId);
+      await expectArchived(page, active, workspaceUrl);
+    } finally {
+      await active.cleanup();
+      await other.cleanup();
     }
   });
 
